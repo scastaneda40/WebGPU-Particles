@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>WebGPU Particles — GPU vs CPU</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0b0f14;
+        color: #cfd8dc;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      .hud {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        background: rgba(0, 0, 0, 0.45);
+        padding: 10px 12px;
+        border-radius: 10px;
+        backdrop-filter: blur(6px);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 6px;
+      }
+      input[type="range"] {
+        width: 180px;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+      }
+      .pill {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: #263238;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="gfx"></canvas>
+    <div class="hud">
+      <div>
+        <b>WebGPU Particles</b> <span class="pill mono" id="mode">GPU</span>
+      </div>
+      <div class="row">
+        <span>FPS:</span><span class="mono" id="fps">--</span>
+      </div>
+      <div class="row">
+        <label
+          ><input id="useGpu" type="checkbox" checked /> Use GPU compute</label
+        >
+      </div>
+      <div class="row">
+        <label for="count">Particles</label>
+        <input
+          id="count"
+          type="range"
+          min="10000"
+          max="200000"
+          step="10000"
+          value="100000"
+        />
+        <span class="mono" id="countLabel">100,000</span>
+      </div>
+      <div class="row">
+        <label for="iterations">Iterations</label>
+        <input
+          id="iterations"
+          type="range"
+          min="1"
+          max="200"
+          step="1"
+          value="100"
+        />
+        <span class="mono" id="iterationsLabel">100</span>
+      </div>
+      <div class="row">
+        <button id="reset">Reset System</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
